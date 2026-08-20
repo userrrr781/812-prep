@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陕师大 812 教育研究方法 · 备考助手</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:        #f9f9f7;
+    --surface-1:   #fcfcfb;
+    --surface-2:   #ffffff;
+    --surface-3:   #f2f1ec;
+    --ink:         #0b0b0b;
+    --ink-2:       #52514e;
+    --muted:       #898781;
+    --grid:        #e1e0d9;
+    --axis:        #c3c2b7;
+    --border:      rgba(11,11,11,0.10);
+    --series:      #2a78d6;
+    --series-soft: #cde2fb;
+    --accent:      #eb6834;
+    --good:        #0c8a0c;
+    --good-soft:   #d9f2d9;
+    --warn:        #a96f00;
+    --warn-soft:   #fdeec7;
+    --serious:     #b03838;
+    --serious-soft:#f6dcdc;
+    --shadow:      0 1px 2px rgba(11,11,11,.06), 0 4px 16px rgba(11,11,11,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:        #0d0d0d;
+      --surface-1:   #1a1a19;
+      --surface-2:   #222220;
+      --surface-3:   #2a2a27;
+      --ink:         #ffffff;
+      --ink-2:       #c3c2b7;
+      --muted:       #898781;
+      --grid:        #2c2c2a;
+      --axis:        #383835;
+      --border:      rgba(255,255,255,0.10);
+      --series:      #3987e5;
+      --series-soft: #1c3a5e;
+      --accent:      #d95926;
+      --good:        #2ecc71;
+      --good-soft:   #14351f;
+      --warn:        #fab219;
+      --warn-soft:   #3a2e08;
+      --serious:     #e05d5d;
+      --serious-soft:#3a1a1a;
+      --shadow:      0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:        #0d0d0d;
+    --surface-1:   #1a1a19;
+    --surface-2:   #222220;
+    --surface-3:   #2a2a27;
+    --ink:         #ffffff;
+    --ink-2:       #c3c2b7;
+    --muted:       #898781;
+    --grid:        #2c2c2a;
+    --axis:        #383835;
+    --border:      rgba(255,255,255,0.10);
+    --series:      #3987e5;
+    --series-soft: #1c3a5e;
+    --accent:      #d95926;
+    --good:        #2ecc71;
+    --good-soft:   #14351f;
+    --warn:        #fab219;
+    --warn-soft:   #3a2e08;
+    --serious:     #e05d5d;
+    --serious-soft:#3a1a1a;
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---------- Header ---------- */
+  header.app {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .head-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 20px; max-width: 980px; margin: 0 auto; }
+  .head-row .logo { font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+  .head-row .sub { color: var(--muted); font-size: 12.5px; }
+  .spacer { flex: 1; }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer;
+  }
+  .theme-btn:hover { color: var(--ink); }
+
+  /* ---------- Tabs ---------- */
+  nav.tabs {
+    display: flex; gap: 4px; overflow-x: auto; padding: 0 20px 12px; max-width: 980px; margin: 0 auto;
+  }
+  nav.tabs button {
+    appearance: none; border: none; background: transparent; color: var(--ink-2);
+    font-size: 14px; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); background: var(--surface-3); }
+  nav.tabs button.active { background: var(--series); color: #fff; font-weight: 600; }
+
+  section.panel { display: none; padding-top: 22px; }
+  section.panel.active { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .card .desc { color: var(--ink-2); font-size: 13.5px; margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .tile .lab { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .tile .val { font-size: 24px; font-weight: 700; }
+
+  .notice {
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 16px;
+  }
+  .notice b { color: var(--accent); }
+
+  /* ---------- Chart ---------- */
+  .chart { margin-top: 6px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; gap: 12px; align-items: center; margin-bottom: 7px; }
+  .bar-label { font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .bar-label .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill-core {
+    flex: none; font-size: 10px; font-weight: 700; color: #fff; background: var(--accent);
+    border-radius: 4px; padding: 1px 5px; letter-spacing: .3px;
+  }
+  .pill-base {
+    flex: none; font-size: 10px; font-weight: 600; color: var(--ink-2);
+    border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px;
+  }
+  .bar-track { background: var(--surface-3); border-radius: 4px; height: 22px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; background: var(--series); width: 0;
+    border-radius: 0 4px 4px 0; transition: width .3s ease;
+  }
+  .bar-row[data-core="1"] .bar-fill { background: var(--accent); }
+  .bar-val { font-size: 13px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .chart-foot { display: flex; gap: 14px; align-items: center; margin-top: 8px; color: var(--muted); font-size: 12.5px; flex-wrap: wrap; }
+  .sum-ok { color: var(--good); }
+  .sum-bad { color: var(--serious); font-weight: 600; }
+  details.legend { margin-top: 14px; }
+  details.legend summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  table.tbl th, table.tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  table.tbl th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* weight editor */
+  .wt-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 12px; }
+  .wt-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .wt-item label { flex: 1; color: var(--ink-2); }
+  .wt-item input {
+    width: 66px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface-1); color: var(--ink); font-size: 13px; text-align: right;
+  }
+
+  /* ---------- Accordion ---------- */
+  .ch-card { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+  .ch-head {
+    display: flex; align-items: center; gap: 10px; padding: 13px 16px; cursor: pointer; flex-wrap: wrap;
+  }
+  .ch-head:hover { background: var(--surface-3); }
+  .ch-head .no { font-weight: 700; color: var(--series); min-width: 34px; }
+  .ch-head .name { font-weight: 600; flex: 1; min-width: 120px; }
+  .ch-head .meta { display: flex; align-items: center; gap: 6px; }
+  .tag { font-size: 10.5px; border-radius: 999px; padding: 2px 9px; font-weight: 600; }
+  .tag.core { background: var(--accent); color: #fff; }
+  .tag.base { background: var(--series-soft); color: var(--series); }
+  .tag.mid  { background: var(--surface-3); color: var(--ink-2); }
+  .tag.low  { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .stars { color: var(--accent); font-size: 12px; letter-spacing: 1px; }
+  .ch-prog { display: flex; align-items: center; gap: 8px; }
+  .ch-prog .track { width: 70px; height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+  .ch-prog .fill { height: 100%; background: var(--series); border-radius: 3px; }
+  .ch-prog .pct { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chev { color: var(--muted); transition: transform .15s ease; }
+  .ch-card.open .chev { transform: rotate(90deg); }
+
+  .ch-body { display: none; padding: 2px 16px 14px; border-top: 1px solid var(--border); }
+  .ch-card.open .ch-body { display: block; }
+  .ch-body .sit { color: var(--ink-2); font-size: 13px; margin: 12px 0 8px; }
+
+  .pt { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: start; padding: 9px 0; border-bottom: 1px dashed var(--border); }
+  .pt:last-child { border-bottom: none; }
+  .pt .t { font-size: 13.5px; font-weight: 500; }
+  .pt .qtags { margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .qt { font-size: 10.5px; color: var(--ink-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
+  .qt-debate { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .pt .tip-btn {
+    font-size: 11.5px; color: var(--series); background: none; border: 1px dashed var(--series);
+    border-radius: 999px; padding: 2px 10px; cursor: pointer; margin-top: 4px;
+  }
+  .pt .tip-btn:hover { background: var(--series-soft); }
+  .pt .tip { display: none; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); background: var(--surface-3); border-radius: 8px; padding: 8px 10px; }
+  .pt .tip.show { display: block; }
+
+  /* rating segmented */
+  .seg { display: inline-flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button {
+    border: none; background: var(--surface-2); color: var(--ink-2); font-size: 12px;
+    padding: 5px 9px; cursor: pointer; border-left: 1px solid var(--border);
+  }
+  .seg button:first-child { border-left: none; }
+  .seg button:hover { background: var(--surface-3); }
+  .seg button.on-no  { background: var(--serious-soft); color: var(--serious); font-weight: 600; }
+  .seg button.on-half{ background: var(--warn-soft);    color: var(--warn);    font-weight: 600; }
+  .seg button.on-yes { background: var(--good-soft);   color: var(--good);   font-weight: 600; }
+
+  .filterbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .filterbar .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 13px; font-size: 12.5px; cursor: pointer;
+  }
+  .filterbar .btn.active { background: var(--series); color: #fff; border-color: var(--series); font-weight: 600; }
+
+  /* ---------- Top10 ---------- */
+  .top-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px dashed var(--border); }
+  .top-item:last-child { border-bottom: none; }
+  .top-no { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--series-soft); color: var(--series); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .top-item .ct { flex: 1; font-size: 13.5px; font-weight: 500; }
+  .top-item .where { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Flashcard ---------- */
+  .fc-setup { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .fc-setup select {
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
+    color: var(--ink); font-size: 13px;
+  }
+  .btn-primary {
+    border: none; background: var(--series); color: #fff; font-weight: 600;
+    border-radius: 8px; padding: 8px 16px; font-size: 13.5px; cursor: pointer;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2); border-radius: 8px; padding: 8px 14px; font-size: 13.5px; cursor: pointer; }
+  .btn-ghost:hover { color: var(--ink); }
+
+  .fc-card { min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+  .fc-tag { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .fc-q { font-size: 19px; font-weight: 700; max-width: 560px; }
+  .fc-tipwrap { margin-top: 14px; max-width: 520px; }
+  .fc-tipwrap button { font-size: 13px; color: var(--series); background: none; border: 1px dashed var(--series); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .fc-tip { display: none; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); background: var(--surface-3); border-radius: 10px; padding: 12px 14px; text-align: left; }
+  .fc-tip.show { display: block; }
+  .fc-btns { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .fc-btns button { border: none; border-radius: 10px; padding: 10px 18px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: #fff; }
+  .btn-no   { background: var(--serious); }
+  .btn-half { background: #e08a00; }
+  .btn-yes  { background: var(--good); }
+  .btn-no:hover, .btn-half:hover, .btn-yes:hover { filter: brightness(1.08); }
+  .fc-done { text-align: center; padding: 40px 20px; }
+  .fc-done .big { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .fc-stats { display: flex; gap: 10px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+  .fc-stats .s { border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px; font-size: 13px; background: var(--surface-2); }
+
+  /* ---------- Progress ---------- */
+  .prog-overview { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; }
+  .meter { margin-top: 18px; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .meter .track { height: 10px; background: var(--surface-3); border-radius: 5px; overflow: hidden; }
+  .meter .fill { height: 100%; background: var(--series); border-radius: 5px; transition: width .3s; }
+  .reset-btn { margin-top: 18px; border: 1px solid var(--serious); color: var(--serious); background: transparent; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .reset-btn:hover { background: var(--serious-soft); }
+
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.8; }
+
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: 120px 1fr 44px; gap: 8px; }
+    .wt-edit { grid-template-columns: 1fr; }
+    .head-row .sub { width: 100%; }
+  }
+</style>
+</head>
+<body data-theme="light">
+<header class="app">
+  <div class="head-row">
+    <span class="logo">陕师大 812 备考助手</span>
+    <span class="sub">教育研究方法 · 2027 考研 · 小学教育专硕</span>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="themeBtn" aria-label="切换深色/浅色模式">🌓 深色</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="active">考纲速览</button>
+    <button data-tab="weight">章节权重</button>
+    <button data-tab="points">背诵卡</button>
+    <button data-tab="top10">十大必背</button>
+    <button data-tab="quiz">抽背自测</button>
+    <button data-tab="progress">学习进度</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 考纲速览 ============ -->
+  <section class="panel active" id="panel-overview">
+    <div class="tiles">
+      <div class="tile"><div class="lab">满分</div><div class="val">150</div></div>
+      <div class="tile"><div class="lab">时长</div><div class="val">180<span class="small">分钟</span></div></div>
+      <div class="tile"><div class="lab">形式</div><div class="val">闭卷笔试</div></div>
+      <div class="tile"><div class="lab">参考书</div><div class="val">陈向明</div></div>
+    </div>
+
+    <div class="notice">
+      <b>科目变动提醒：</b>2026 年 6 月 17 日陕师大研究生院公告，从 <b>2027 年起</b>教育硕士（含小学教育）专业课统一改为
+      <b>812 教育研究方法</b>，原「802 小学教育概论」取消。唯一指定参考书：
+      <b>陈向明主编《教育研究方法》，教育科学出版社，2013 年第 1 版</b>。
+      题型以 <b>名词解释、简答、论述、案例分析 / 研究方案设计</b> 为主，研究方案设计类大题逐年增多。
+    </div>
+
+    <div class="notice" style="border-left-color:var(--series)">
+      <b>📱 手机 / iPad 使用：</b>本页面是单个 HTML 文件，<b>任何手机 / iPad 浏览器都能直接打开</b>，无需联网。
+      把文件发到手机（微信文件传输助手 → 用手机浏览器打开），或「添加到主屏幕」当 App 用。
+      手机和电脑的进度是<b>分开存</b>的，跨设备同步请到「学习进度」页用 <b>导出 / 导入进度</b>。
+    </div>
+
+    <div class="card">
+      <h2>考试内容 · 十二大章节</h2>
+      <p class="desc">按考纲整理，<b>★ 核心</b>为公认大题高频章节（问卷、测量、实验、质性、行动、比较研究），第 1、2 章为基础+高频，须逐字背诵核心概念。</p>
+      <div id="ov-chapters"></div>
+    </div>
+
+    <div class="card">
+      <h2>六大「大题核心」章节</h2>
+      <p class="desc">论述题 / 案例分析（研究方案设计）几乎必从这六章出题，方案设计题需要专门积累答题模板。</p>
+      <div id="ov-core"></div>
+    </div>
+
+    <div class="card">
+      <h2>备考节奏建议（仅供参考）</h2>
+      <ul style="margin:0;padding-left:18px;color:var(--ink-2);font-size:13.5px;">
+        <li><b style="color:var(--ink)">现在—9月（第 1 轮）：</b>通读教材 + 搭建章节框架，本页「背诵卡」逐个考点过一遍，先保证概念能说清。</li>
+        <li><b style="color:var(--ink)">10 月—11 月上（第 2 轮）：</b>主攻六大核心章节，练习方案设计题（问卷编制、实验设计、行动研究计划），用「抽背自测」刷薄弱点。</li>
+        <li><b style="color:var(--ink)">11 月下—考前（第 3 轮）：</b>全量抽背 + 默写「十大必背」+ 历年真题限时模拟，重点关注「没记住 / 半熟」考点。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 章节权重 ============ -->
+  <section class="panel" id="panel-weight">
+    <div class="card">
+      <h2>章节权重分配</h2>
+      <p class="desc">条形长度=估计分值占比。权重为<u>估计值</u>（依据考纲重点 + 备考经验整理），可在下方微调成你自己的判断。橙色条 = 大题核心章节。</p>
+      <div class="chart" id="weightChart"></div>
+      <div class="chart-foot">
+        <span>权重合计：<span id="wtSum" class="sum-ok">—</span></span>
+        <span class="muted">（建议合计 ≈ 100）</span>
+        <button class="btn-ghost" style="margin-left:auto" onclick="resetWeights()">恢复默认</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>按你判断微调权重</h2>
+      <p class="desc">改数值 → 上面图表实时更新。这能让页面跟你的实际复习感受对齐。</p>
+      <div class="wt-edit" id="wtEdit"></div>
+    </div>
+
+    <details class="legend">
+      <summary>查看明细表格</summary>
+      <table class="tbl" id="wtTable"></table>
+    </details>
+  </section>
+
+  <!-- ============ 背诵卡 ============ -->
+  <section class="panel" id="panel-points">
+    <div class="filterbar">
+      <span class="muted small">背诵卡 · 点考点行右侧按钮记录掌握度，进度自动保存到浏览器本地。</span>
+      <span style="flex:1"></span>
+      <button class="btn active" data-filter="all">全部</button>
+      <button class="btn" data-filter="weak">只看未掌握</button>
+      <button class="btn" data-filter="debate">论述/方案设计</button>
+    </div>
+    <div id="chList"></div>
+  </section>
+
+  <!-- ============ 十大必背 ============ -->
+  <section class="panel" id="panel-top10">
+    <div class="card">
+      <h2>官方「十大必背重点」</h2>
+      <p class="desc">考纲明确要求的掌握重点。逐个自测：能否在脑中展开 3–5 条要点？能 → 标「熟练」。</p>
+      <div id="top10List"></div>
+      <div class="meter" id="top10Meter"></div>
+    </div>
+  </section>
+
+  <!-- ============ 抽背自测 ============ -->
+  <section class="panel" id="panel-quiz">
+    <div class="card" id="quizSetup">
+      <h2>抽背自测</h2>
+      <p class="desc">随机抽考点，先默想 → 看提示 → 自评。系统会优先把「没记住 / 半熟」的考点再次安排给你。</p>
+      <div class="fc-setup">
+        <label class="muted small">抽背范围：</label>
+        <select id="quizScope">
+          <option value="all">全部章节</option>
+        </select>
+        <button class="btn-primary" onclick="startQuiz()">开始抽背</button>
+      </div>
+    </div>
+    <div class="card" id="quizCard" style="display:none"></div>
+  </section>
+
+  <!-- ============ 学习进度 ============ -->
+  <section class="panel" id="panel-progress">
+    <div class="card">
+      <h2>总进度</h2>
+      <p class="desc">掌握度统计：任一考点被标记过即计入「已背」，标记「熟练」计入「掌握」。</p>
+      <div class="prog-overview" id="progOverview"></div>
+      <div class="meter">
+        <div class="row"><span>总体掌握度</span><span id="progOverallPct">0%</span></div>
+        <div class="track"><div class="fill" id="progOverallFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>分章节进度</h2>
+      <table class="tbl" id="progTable"></table>
+    </div>
+    <div class="card">
+      <h2>数据管理</h2>
+      <p class="desc">进度保存在浏览器 localStorage，清缓存或换浏览器会丢失。<b>换设备（手机/电脑之间）同步进度，用下面的导出 / 导入</b>。可随时一键清空重来。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+        <button class="btn-primary" onclick="exportProgress()">导出进度</button>
+        <button class="btn-ghost" onclick="toggleImport()">导入进度</button>
+      </div>
+      <textarea id="syncText" style="display:none;width:100%;min-height:90px;font-size:11px;font-family:ui-monospace,Consolas,monospace;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--ink);padding:8px" placeholder="进度代码"></textarea>
+      <div style="margin-top:8px">
+        <button class="btn-primary" id="doImportBtn" style="display:none" onclick="importProgress()">确认导入</button>
+      </div>
+      <button class="reset-btn" onclick="resetAll()">清空所有进度与自定义权重</button>
+    </div>
+  </section>
+
+  <footer>
+    本页面为备考辅助工具 · 章节权重为基于考纲与备考经验的估计，具体以陕师大研究生院官方考纲为准<br>
+    数据仅保存在你本机浏览器中 · 祝 2027 上岸！🎓
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ================= 数据 ================= */
+// type: core=大题核心 / base=基础高频 / mid=中频 / low=低频
+const CHAPTERS = [
+  { id:1, name:"教育研究概论", type:"base", stars:5, weight:9,  core:false,
+    sit:"基础+高频。概念密集，名解/简答常客，需逐字背诵核心概念。",
+    points:[
+      {t:"教育研究的内涵与特征", tip:"有目的、有计划、有系统地探索教育规律的活动。特征：客观性、科学性、系统性、创造性。", q:["名词解释","简答"]},
+      {t:"教育研究的功能", tip:"解释教育现象、预测发展趋势、控制教育活动、改进教育实践（理论功能 + 实践功能）。", q:["简答"]},
+      {t:"教育研究的基本类型", tip:"按目的：基础研究/应用研究；按范式：定量/质性；按方法：调查研究、实验研究、行动研究等。", q:["名词解释","简答"]},
+      {t:"教育研究的基本原则", tip:"客观性原则、系统性原则、理论联系实际原则、伦理道德原则（知情同意、保护隐私）。", q:["简答"]},
+      {t:"教育研究方法的基本类型", tip:"定量研究、质性研究、混合方法研究；各自的特征与适用情境。", q:["名词解释","简答"]},
+    ]},
+  { id:2, name:"教育研究的一般过程", type:"base", stars:5, weight:12, core:false,
+    sit:"基础+高频。几乎每题都会涉及，论述/方案设计的骨架就是这一章。",
+    points:[
+      {t:"选题的原则与途径", tip:"原则：价值性、科学性、可行性、创新性。途径：从教育实践中、从文献资料中、从课题指南中选题。", q:["简答","论述"]},
+      {t:"研究假设的提出", tip:"有方向性假设 / 无方向性假设；假设必须可检验、可操作化。", q:["名词解释","简答"]},
+      {t:"研究设计", tip:"明确变量（自变量/因变量/无关变量）、研究对象与抽样、研究程序与工具、资料分析方法。", q:["简答","论述","方案设计"]},
+      {t:"文献检索与文献综述", tip:"检索途径：书目、索引、网络数据库；综述要“述”+“评”，按主题组织，忌堆砌。", q:["简答"]},
+      {t:"资料收集、整理与分析", tip:"方法：问卷、访谈、观察、测验；整理—分类—编码；定量用统计、质性用编码归类。", q:["简答"]},
+      {t:"研究报告撰写", tip:"结构：题目、摘要、引言、研究方法、结果、讨论、结论、参考文献。", q:["名词解释","简答"]},
+    ]},
+  { id:3, name:"教育的哲学研究", type:"low", stars:2, weight:3, core:false,
+    sit:"低频。把握核心概念，能写出名词解释即可，不投入过多时间。",
+    points:[
+      {t:"哲学研究方法的内涵与追求", tip:"从哲学层面澄清教育的基本概念与价值取向，属思辨研究。", q:["名词解释"]},
+      {t:"演绎逻辑法与归纳逻辑法", tip:"演绎：一般→个别；归纳：个别→一般；实际研究中常结合使用。", q:["名词解释","简答"]},
+      {t:"概念分析法", tip:"澄清概念的内涵与外延，消除歧义，使讨论建立在清晰的概念上。", q:["名词解释"]},
+      {t:"现象学方法", tip:"“回到事情本身”，悬置前见，对教育现象进行本质直观与描述。", q:["名词解释"]},
+    ]},
+  { id:4, name:"教育调查研究（问卷）", type:"core", stars:5, weight:12, core:true,
+    sit:"大题核心。问卷编制几乎必考，方案设计题的常客，务必练到能现场编问卷。",
+    points:[
+      {t:"调查研究的概念、作用及优缺点", tip:"以问卷/访谈/观察系统收集事实资料。优点：省时省力、样本大、便于量化；缺点：受被试配合与真实性影响、深度不足。", q:["名词解释","简答","论述"]},
+      {t:"调查的基本过程", tip:"确定课题→查阅文献→制定调查计划→编制调查工具→实施调查→整理分析→撰写报告。", q:["简答"]},
+      {t:"问卷的类型与结构", tip:"类型：开放式/封闭式/半封闭式。结构：标题、指导语、问题、结束语；问题分背景题、事实题、态度题。", q:["名词解释","简答"]},
+      {t:"问卷编制的基本原则", tip:"问题单一明确、避免诱导与双重提问、选项穷尽且互斥、措辞中立通俗、先易后难排列。", q:["简答","论述","方案设计"]},
+      {t:"问卷的试测与修订", tip:"小范围试测→分析信度效度→删除或修改不良题目→定稿施测。", q:["简答"]},
+      {t:"抽样方法", tip:"随机抽样（简单随机、分层、整群、系统）与非随机抽样（方便、判断、配额）；随机抽样代表性更高。", q:["名词解释","简答"]},
+    ]},
+  { id:5, name:"教育测量研究", type:"core", stars:5, weight:10, core:true,
+    sit:"大题核心。信度、效度、难度、区分度是必背高频，几乎年年出现。",
+    points:[
+      {t:"测量的含义、要素及特点", tip:"按一定规则给事物的属性数量化赋值。要素：测量对象、测量工具、测量规则。", q:["名词解释","简答"]},
+      {t:"测量与评价、测验的关系", tip:"测量是数量化描述，评价是价值判断，测验（试卷/量表）是测量的工具。", q:["名词解释","简答"]},
+      {t:"测量的类型", tip:"按水平：定名、定序、定距、定比；按参照：常模参照测量、标准参照测量。", q:["名词解释","简答"]},
+      {t:"信度及其影响因素", tip:"可靠性、一致性。估计方法：重测信度、复本信度、分半信度、同质性信度（α系数）。", q:["名词解释","简答","论述"]},
+      {t:"效度及其类型", tip:"有效性——测到了想测的东西。类型：内容效度、效标效度、构想效度。", q:["名词解释","简答","论述"]},
+      {t:"难度与区分度", tip:"难度 P=答对/得分率；区分度 D=区分学生水平的程度，值越大越好。", q:["名词解释","简答"]},
+      {t:"信度与效度的关系", tip:"信度高不保证效度高（稳定不等于准确）；效度高则信度必然高；效度是测量的首要指标。", q:["简答","论述"]},
+    ]},
+  { id:6, name:"教育实验研究", type:"core", stars:5, weight:13, core:true,
+    sit:"大题核心。变量控制与实验设计是方案设计题最高频的素材，务必掌握。",
+    points:[
+      {t:"实验研究的概念与特征", tip:"主动操纵自变量、控制无关变量、观测因变量，以建立因果关系。特征：控制、操纵、因果推断。", q:["名词解释","简答"]},
+      {t:"实验研究的基本类型", tip:"前实验（不设对照/不控制）、准实验（不随机分派）、真实验（随机分派+严格控制）。", q:["名词解释","简答","论述"]},
+      {t:"变量及其控制", tip:"自变量（操纵）、因变量（观测）、无关变量（控制：消除法、恒定法、平衡法、盲法/双盲）。", q:["简答","论述","方案设计"]},
+      {t:"实验效度", tip:"内部效度：自变量与因变量因果关系的可信程度；外部效度：结果能否推广。威胁来源要能列举。", q:["名词解释","简答","论述"]},
+      {t:"实验设计的类型与步骤", tip:"单组前后测、等组后测、等组前后测、随机化区组；步骤：假设→选被试→分派→前测→实验处理→后测→分析。", q:["简答","论述","方案设计"]},
+    ]},
+  { id:7, name:"教育质性研究", type:"core", stars:5, weight:11, core:true,
+    sit:"大题核心。扎根理论是论述题必背，访谈/观察方法常与案例分析题结合。",
+    points:[
+      {t:"质性研究的概念与特征", tip:"在自然情境下、以研究者本人为工具，对现象作整体性、解释性的探究。特征：自然性、整体性、解释性、过程性。", q:["名词解释","简答"]},
+      {t:"质性研究的一般过程", tip:"确定问题→进入现场→收集资料→资料分析与编码→撰写研究报告。", q:["简答","论述"]},
+      {t:"资料收集方法", tip:"深度访谈（半结构化）、参与观察、实物分析；做好记录、及时整理与编码。", q:["简答","论述"]},
+      {t:"扎根理论", tip:"自下而上从资料中生成理论。编码三级：开放编码→主轴编码→选择编码。", q:["名词解释","简答","论述"]},
+      {t:"质量评价与伦理", tip:"不套用量化信效度标准，改用可信性、可转移性等；强调知情同意、保护隐私、尊重参与者。", q:["简答"]},
+    ]},
+  { id:8, name:"教育叙事研究", type:"mid", stars:3, weight:5, core:false,
+    sit:"中频。抓住概念、特征与“过程规范”即可，论述概率较低。",
+    points:[
+      {t:"叙事研究的概念、特征与基本性质", tip:"以“故事”为载体研究经验意义；研究者与叙述者双重身份，注重经验的真实性。", q:["名词解释"]},
+      {t:"价值、结构与表达方式", tip:"呈现教师/学生的真实经验世界；常用第一人称，按时间线索展开。", q:["简答"]},
+      {t:"叙事研究的过程与规范", tip:"收集故事→转写→分析重构→撰写；尊重叙述者原意，注意伦理。", q:["名词解释","简答"]},
+    ]},
+  { id:9, name:"教育个案研究", type:"mid", stars:3, weight:6, core:false,
+    sit:"中频。个案选择与研究步骤是重点，可能与方案设计题结合。",
+    points:[
+      {t:"个案研究的概念、特征与分类", tip:"对一个或少数个案进行深入、全面的研究。特征：深入性、典型性、综合性；分类：单个案、多案比较。", q:["名词解释","简答"]},
+      {t:"个案的选择与研究步骤", tip:"目的性抽样选择典型案例；步骤：确定对象→收集资料（观察/访谈/档案）→分析→撰写报告。", q:["简答","论述","方案设计"]},
+      {t:"个案研究的评价标准", tip:"描述充分性、解释严密性、结论的可信性（可移用性）。", q:["简答"]},
+    ]},
+  { id:10, name:"教育历史研究", type:"low", stars:2, weight:3, core:false,
+    sit:"低频。记住概念与程序即可，常出名词解释。",
+    points:[
+      {t:"历史研究的概念、特征与意义", tip:"以史料为基础，对过去的教育现象进行研究。意义：鉴往知来，为现实提供借鉴。", q:["名词解释"]},
+      {t:"历史研究的一般程序", tip:"确定课题→搜集史料→鉴别史料（外部考证/内部考证）→分析史料→得出结论。", q:["简答"]},
+      {t:"历史研究的分析方法", tip:"史料考证法、历史比较法；叙述与解释相结合。", q:["名词解释","简答"]},
+    ]},
+  { id:11, name:"教育行动研究", type:"core", stars:4, weight:9, core:true,
+    sit:"大题核心。教师即研究者，“计划-行动-观察-反思”循环是简答/方案设计高频。",
+    points:[
+      {t:"行动研究的特点与类型", tip:"以改进实践为直接目的，教师为研究者，研究过程即实践过程。类型：独立型、协作型、支持型。", q:["名词解释","简答"]},
+      {t:"行动研究的一般过程", tip:"计划→行动→观察→反思，循环往复、螺旋上升；发现问题→制定方案→实施→评估反馈。", q:["简答","论述","方案设计"]},
+      {t:"行动研究报告的规范格式", tip:"问题提出→行动方案设计→实施过程→效果与反思→建议。要真实、具体、可复现。", q:["名词解释","简答","论述"]},
+    ]},
+  { id:12, name:"比较教育研究", type:"core", stars:3, weight:7, core:true,
+    sit:"大题核心（大纲标注）。常与热点结合出简答/论述，掌握过程与可比性。",
+    points:[
+      {t:"比较研究的概念与意义", tip:"对两个及以上国家/地区/时期的教育进行比较研究。意义：借鉴经验、取长补短、开阔视野。", q:["名词解释"]},
+      {t:"比较研究的方法与发展趋势", tip:"从描述性比较走向解释性比较；定量与质性方法结合；注意可比性。", q:["简答"]},
+      {t:"分析单位与可比性", tip:"明确比较单位（国家、制度、课程等），保证对象可比，避免简单移植、生搬硬套。", q:["简答"]},
+      {t:"比较研究的一般过程", tip:"确定课题→搜集资料→描述→解释→并列比较→结论与借鉴建议。", q:["简答","论述"]},
+    ]},
+];
+
+const TOP10 = [
+  { t:"教育研究的特征与教育研究方法的基本类型", where:"第 1 章" },
+  { t:"教育研究的一般过程", where:"第 2 章" },
+  { t:"教育问卷编制", where:"第 4 章" },
+  { t:"教育测量工具的评价指标及其含义（信度、效度、难度、区分度）", where:"第 5 章" },
+  { t:"教育实验的设计与实施要领", where:"第 6 章" },
+  { t:"教育质性研究的操作方法", where:"第 7 章" },
+  { t:"教育叙事研究的过程与规范", where:"第 8 章" },
+  { t:"教育个案的选择与研究步骤", where:"第 9 章" },
+  { t:"撰写教育行动研究报告的规范格式", where:"第 11 章" },
+  { t:"比较教育研究的基本过程", where:"第 12 章" },
+];
+const QALL = ["名词解释","简答","论述","方案设计"];
+const TYPE_META = {
+  core:{label:"大题核心", cls:"core"},
+  base:{label:"基础高频", cls:"base"},
+  mid:{label:"中频",      cls:"mid"},
+  low:{ label:"低频",      cls:"low"},
+};
+const LEVELS = { "": "未背", no:"没记住", half:"半熟", yes:"熟练" };
+
+/* ================= 状态 ================= */
+const KEY = "snnnu812_v1";
+function defaultState(){ return { ratings:{}, weights:{} }; }
+let S = load();
+function load(){
+  try { const raw = localStorage.getItem(KEY); if(!raw) return defaultState();
+        const d = JSON.parse(raw); return Object.assign(defaultState(), d); }
+  catch(e){ return defaultState(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const R = (c,p)=> (S.ratings[c+":"+p]||"");
+const setR = (c,p,l)=>{ S.ratings[c+":"+p]=l; save(); };
+const W = c => (S.weights[c] != null ? S.weights[c] : CHAPTERS.find(x=>x.id===c).weight);
+const setW = (c,v)=>{ S.weights[c]=v; save(); };
+function allPoints(){ const a=[]; CHAPTERS.forEach(ch=>ch.points.forEach((p,i)=>a.push({ch,p,i}))); return a; }
+/* ================= 渲染：考纲速览 ================= */
+function renderOverview(){
+  const wrap = document.getElementById("ov-chapters");
+  const html = CHAPTERS.map(ch=>{
+    const tm = TYPE_META[ch.type];
+    const tag = ch.core ? '<span class="pill-core">核心</span>'
+               : (ch.type==='base' ? '<span class="pill-base">基础</span>' : '');
+    return `<div class="pt"><div class="t" style="font-weight:600">第 ${ch.id} 章 · ${ch.name} ${tag}
+              <span class="muted small">（预估权重 ${W(ch.id)}%）</span></div>
+              <div><span class="qt" style="border:none;color:var(--muted)">${tm.label} · ${ch.points.length} 个考点</span></div></div>`;
+  }).join("");
+  wrap.innerHTML = html;
+
+  const core = CHAPTERS.filter(ch=>ch.core);
+  document.getElementById("ov-core").innerHTML =
+    `<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">` +
+    core.map(ch=>`<div class="tile"><div class="lab">第 ${ch.id} 章</div><div class="val" style="font-size:15px;font-weight:600">${ch.name}</div></div>`).join("") +
+    `</div>`;
+}
+
+/* ================= 渲染：章节权重图 ================= */
+function renderWeights(){
+  const sorted = CHAPTERS.slice().sort((a,b)=> W(b.id)-W(a.id));
+  const chart = document.getElementById("weightChart");
+  chart.innerHTML = sorted.map(ch=>{
+    const coreAttr = ch.core ? 'data-core="1"' : '';
+    return `<div class="bar-row" ${coreAttr}>
+      <div class="bar-label"><span class="nm">第 ${ch.id} 章 ${ch.name}</span>${ch.core?'<span class="pill-core">核心</span>':''}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${W(ch.id)}%"></div></div>
+      <div class="bar-val">${W(ch.id)}%</div>
+    </div>`;
+  }).join("");
+
+  const sum = CHAPTERS.reduce((s,ch)=> s+W(ch.id), 0);
+  const el = document.getElementById("wtSum");
+  el.textContent = sum + "%";
+  el.className = Math.abs(sum-100)<=5 ? "sum-ok" : "sum-bad";
+
+  // 编辑控件
+  document.getElementById("wtEdit").innerHTML = CHAPTERS.map(ch=>`
+    <div class="wt-item">
+      <label>${ch.id}. ${ch.name}</label>
+      <input type="number" min="0" max="40" step="1" value="${W(ch.id)}" data-wt="${ch.id}">
+    </div>`).join("");
+
+  // 表格
+  document.getElementById("wtTable").innerHTML =
+    `<tr><th>章节</th><th>类型</th><th class="num">权重</th><th>主要题型</th></tr>` +
+    sorted.map(ch=>`<tr><td>第 ${ch.id} 章 ${ch.name}</td>
+      <td>${ch.core?"<b style='color:var(--accent)'>大题核心</b>":TYPE_META[ch.type].label}</td>
+      <td class="num">${W(ch.id)}%</td>
+      <td class="small">${[...new Set(ch.points.flatMap(p=>p.q))].join("、")}</td></tr>`).join("");
+}
+function bindWeightInputs(){
+  document.querySelectorAll("[data-wt]").forEach(inp=>{
+    inp.addEventListener("input", ()=>{
+      let v = parseFloat(inp.value);
+      if(isNaN(v)||v<0) v=0; if(v>40) v=40;
+      setW(parseInt(inp.dataset.wt), v);
+      renderWeights();
+      refreshProgress();
+    });
+  });
+}
+function resetWeights(){
+  CHAPTERS.forEach(ch=> delete S.weights[ch.id]);
+  save(); renderWeights(); renderOverview(); refreshProgress();
+}
+
+/* ================= 渲染：背诵卡 ================= */
+let pointFilter = "all";
+function renderChapterCards(){
+  const list = document.getElementById("chList");
+  list.innerHTML = CHAPTERS.map(ch=>{
+    const tm = TYPE_META[ch.type];
+    const tag = `<span class="tag ${tm.cls}">${tm.label}</span>`;
+    const stars = "★".repeat(ch.stars) + "☆".repeat(5-ch.stars);
+    const total = ch.points.length;
+    const done = ch.points.filter((_,i)=> R(ch.id,i)!=="").length;
+    const prog = Math.round(done/total*100);
+    const pts = ch.points.map((p,i)=>{
+      const lv = R(ch.id,i);
+      let hide = false;
+      if(pointFilter==="weak") hide = lv==="yes";
+      if(pointFilter==="debate") hide = !(p.q.includes("论述")||p.q.includes("方案设计"));
+      if(hide) return "";
+      const tags = p.q.map(q=>`<span class="qt${q==="论述"||q==="方案设计"?" qt-debate":""}">${q}</span>`).join("");
+      return `<div class="pt" data-pt="${ch.id}:${i}" data-lv="${lv}">
+        <div>
+          <div class="t">${p.t}</div>
+          <div class="qtags">${tags}</div>
+          <button class="tip-btn" onclick="toggleTip(this)">要点提示</button>
+          <div class="tip">${p.tip}</div>
+        </div>
+        <div class="seg" role="group" aria-label="掌握度">
+          <button class="${lv==='no'?'on-no':''}" onclick="rate(${ch.id},${i},'no')" title="没记住">没记住</button>
+          <button class="${lv==='half'?'on-half':''}" onclick="rate(${ch.id},${i},'half')" title="半熟">半熟</button>
+          <button class="${lv==='yes'?'on-yes':''}" onclick="rate(${ch.id},${i},'yes')" title="熟练">熟练</button>
+        </div>
+      </div>`;
+    }).join("");
+    if((pointFilter==="weak"||pointFilter==="debate") && !pts.trim()) return ""; // 该章无符合条件的考点
+    return `<div class="ch-card" data-c="${ch.id}">
+      <div class="ch-head" onclick="toggleCh(this)">
+        <span class="no">0${ch.id}</span>
+        <span class="name">${ch.name}</span>
+        <span class="meta">
+          ${tag}
+          <span class="stars" title="重要程度">${stars}</span>
+          <span class="ch-prog"><span class="track"><span class="fill" style="width:${prog}%"></span></span><span class="pct">${done}/${total}</span></span>
+        </span>
+        <span class="chev">▶</span>
+      </div>
+      <div class="ch-body">
+        <p class="sit">📌 ${ch.sit}</p>
+        ${pts}
+      </div>
+    </div>`;
+  }).join("");
+}
+function toggleCh(head){
+  head.parentElement.classList.toggle("open");
+}
+function toggleTip(btn){
+  btn.nextElementSibling.classList.toggle("show");
+}
+function rate(c,p,lv){
+  setR(c,p, lv===R(c,p) ? "" : lv);
+  renderChapterCards();
+  refreshProgress();
+}
+
+/* ================= 渲染：十大必背 ================= */
+function renderTop10(){
+  const list = document.getElementById("top10List");
+  list.innerHTML = TOP10.map((item,i)=>{
+    const lv = S.ratings["top10:"+i]||"";
+    return `<div class="top-item">
+      <div class="top-no">${i+1}</div>
+      <div class="ct">${item.t}<div class="where">出处：${item.where}</div></div>
+      <div class="seg" role="group" aria-label="掌握度">
+        <button class="${lv==='no'?'on-no':''}" onclick="rateTop(${i},'no')">没记住</button>
+        <button class="${lv==='half'?'on-half':''}" onclick="rateTop(${i},'half')">半熟</button>
+        <button class="${lv==='yes'?'on-yes':''}" onclick="rateTop(${i},'yes')">熟练</button>
+      </div>
+    </div>`;
+  }).join("");
+  const done = TOP10.filter((_,i)=> (S.ratings["top10:"+i]||"")!=="").length;
+  const yes  = TOP10.filter((_,i)=> S.ratings["top10:"+i]==="yes").length;
+  document.getElementById("top10Meter").innerHTML =
+    `<div class="row"><span>已自测 ${done}/10 · 熟练 ${yes}/10</span><span>${Math.round(done/10*100)}%</span></div>
+     <div class="track"><div class="fill" style="width:${done/10*100}%"></div></div>`;
+}
+function rateTop(i,lv){
+  setR("top10",i, lv===S.ratings["top10:"+i] ? "" : lv);
+  renderTop10();
+  refreshProgress();
+}
+
+/* ================= 抽背自测 ================= */
+let deck = [];
+let deckIdx = 0;
+let quizStats = {seen:0, yes:0, half:0, no:0, recallQueue:[]};
+function renderQuizScope(){
+  const sel = document.getElementById("quizScope");
+  sel.innerHTML = `<option value="all">全部章节（${allPoints().length} 考点）</option>` +
+    CHAPTERS.map(ch=>`<option value="${ch.id}">第 ${ch.id} 章 ${ch.name}（${ch.points.length}）</option>`).join("") +
+    `<option value="weak">只看未掌握（未背 / 没记住 / 半熟）</option>`;
+}
+function buildDeck(scope){
+  let pts = allPoints();
+  if(scope!=="all") pts = pts.filter(x => scope==="weak" ? R(x.ch.id,x.i)!=="yes" : String(x.ch.id)===scope);
+  if(scope==="weak"){
+    // 薄弱优先：未背 → 半熟 → 没记住
+    const rank = x => x.i===0 && R(x.ch.id,x.i)==="" ? 0 : (R(x.ch.id,x.i)===""?0:R(x.ch.id,x.i)==="half"?1:2);
+    pts.sort((a,b)=>rank(a)-rank(b));
+  }
+  return pts;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(){
+  const scope = document.getElementById("quizScope").value;
+  deck = shuffle(buildDeck(scope));
+  if(!deck.length){ alert("当前范围没有可抽的考点。"); return; }
+  deckIdx = 0; quizStats = {seen:0, yes:0, half:0, no:0};
+  document.getElementById("quizSetup").style.display = "none";
+  document.getElementById("quizCard").style.display = "block";
+  showCard();
+}
+function showCard(){
+  const el = document.getElementById("quizCard");
+  const done = deckIdx >= deck.length;
+  if(done){
+    const t = quizStats;
+    el.innerHTML = `<div class="fc-done">
+      <div class="big">本轮完成 🎉</div>
+      <div class="fc-stats">
+        <div class="s">共 <b>${t.seen}</b> 题</div>
+        <div class="s">熟练 <b style="color:var(--good)">${t.yes}</b></div>
+        <div class="s">半熟 <b style="color:var(--warn)">${t.half}</b></div>
+        <div class="s">没记住 <b style="color:var(--serious)">${t.no}</b></div>
+      </div>
+      <button class="btn-primary" onclick="again()">再来一轮</button>
+      <button class="btn-ghost" onclick="endQuiz()">返回设置</button>
+    </div>`;
+    return;
+  }
+  const {ch,p,i} = deck[deckIdx];
+  const prev = R(ch.id,i);
+  el.innerHTML = `<div class="fc-card">
+    <div class="fc-tag">第 ${ch.id} 章 · ${ch.name} · ${deckIdx+1}/${deck.length}${prev?" · 上次标记："+LEVELS[prev]:""}</div>
+    <div class="fc-q">${p.t}</div>
+    <div class="fc-tipwrap">
+      <button onclick="this.nextElementSibling.classList.toggle('show')">查看要点提示</button>
+      <div class="fc-tip">${p.tip}</div>
+    </div>
+    <div class="fc-btns">
+      <button class="btn-no" onclick="answer('no')">没记住</button>
+      <button class="btn-half" onclick="answer('half')">半熟</button>
+      <button class="btn-yes" onclick="answer('yes')">记住</button>
+    </div>
+  </div>`;
+}
+function answer(lv){
+  const {ch,p,i} = deck[deckIdx];
+  setR(ch.id,i, lv);
+  quizStats.seen++; if(lv==="yes")quizStats.yes++; else if(lv==="half")quizStats.half++; else quizStats.no++;
+  deckIdx++;
+  showCard();
+  refreshProgress();
+}
+function again(){ startQuiz(); }
+function endQuiz(){
+  document.getElementById("quizSetup").style.display = "block";
+  document.getElementById("quizCard").style.display = "none";
+}
+
+/* ================= 学习进度 ================= */
+function refreshProgress(){
+  const pts = allPoints();
+  const total = pts.length;
+  const covered = pts.filter(x=> R(x.ch.id,x.i)!=="").length;
+  const yes = pts.filter(x=> R(x.ch.id,x.i)==="yes").length;
+  const half = pts.filter(x=> R(x.ch.id,x.i)==="half").length;
+  const no = pts.filter(x=> R(x.ch.id,x.i)==="no").length;
+
+  document.getElementById("progOverview").innerHTML = `
+    <div class="tile"><div class="lab">考点总数</div><div class="val">${total}</div></div>
+    <div class="tile"><div class="lab">已背</div><div class="val">${covered}</div></div>
+    <div class="tile"><div class="lab">熟练</div><div class="val">${yes}</div></div>
+    <div class="tile"><div class="lab">半熟</div><div class="val">${half}</div></div>
+    <div class="tile"><div class="lab">没记住</div><div class="val" style="color:var(--serious)">${no}</div></div>`;
+
+  const pctYes = total ? Math.round(yes/total*100) : 0;
+  document.getElementById("progOverallPct").textContent = pctYes + "%";
+  document.getElementById("progOverallFill").style.width = pctYes + "%";
+
+  const rows = CHAPTERS.map(ch=>{
+    const t = ch.points.length;
+    const c = ch.points.filter((_,i)=> R(ch.id,i)!=="").length;
+    const y = ch.points.filter((_,i)=> R(ch.id,i)==="yes").length;
+    return `<tr><td>第 ${ch.id} 章 ${ch.name}${ch.core?" <span style='color:var(--accent)'>★</span>":""}</td>
+      <td class="num">${y}/${t}</td><td class="num">${c}/${t}</td>
+      <td><div class="ch-prog"><span class="track" style="width:80px"><span class="fill" style="width:${Math.round(c/t*100)}%"></span></span></div></td></tr>`;
+  }).join("");
+  document.getElementById("progTable").innerHTML =
+    `<tr><th>章节</th><th class="num">熟练/总数</th><th class="num">已背/总数</th><th>覆盖</th></tr>` + rows;
+}
+function resetAll(){
+  if(!confirm("确定清空所有学习进度和自定义权重吗？此操作不可恢复。")) return;
+  localStorage.removeItem(KEY);
+  S = defaultState();
+  renderAll();
+  alert("已清空。");
+}
+function exportProgress(){
+  const data = JSON.stringify({ratings:S.ratings, weights:S.weights});
+  const code = btoa(unescape(encodeURIComponent(data)));
+  const ta = document.getElementById("syncText");
+  ta.style.display = "block";
+  ta.value = code;
+  ta.select();
+  document.getElementById("doImportBtn").style.display = "none";
+  let copied = false;
+  try{ navigator.clipboard.writeText(code); copied = true; }catch(e){}
+  alert(copied ? "进度已导出并复制到剪贴板。在另一台设备打开本页 →「导入进度」粘贴即可。"
+              : "进度代码已生成（见下方文本框），请手动复制，到另一台设备「导入进度」粘贴。");
+}
+function toggleImport(){
+  const ta = document.getElementById("syncText");
+  ta.style.display = "block";
+  ta.value = "";
+  ta.placeholder = "把另一台设备导出的进度代码粘贴到这里…";
+  document.getElementById("doImportBtn").style.display = "inline-block";
+  ta.focus();
+}
+function importProgress(){
+  const ta = document.getElementById("syncText");
+  try{
+    const data = decodeURIComponent(escape(atob(ta.value.trim())));
+    const d = JSON.parse(data);
+    S.ratings = Object.assign({}, d.ratings || {});
+    S.weights = Object.assign({}, d.weights || {});
+    save();
+    renderAll();
+    alert("导入成功！学习进度已更新。");
+  }catch(e){
+    alert("导入失败：代码不完整或格式不对，请重新复制完整代码。");
+  }
+}
+
+/* ================= 主题 ================= */
+function applyTheme(t){
+  document.body.dataset.theme = t;
+  document.getElementById("themeBtn").textContent = t==="dark" ? "☀️ 浅色" : "🌓 深色";
+  try{ localStorage.setItem("snnnu812_theme", t); }catch(e){}
+}
+function initTheme(){
+  let t = "light";
+  try{ t = localStorage.getItem("snnnu812_theme") ||
+          (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }catch(e){}
+  applyTheme(t);
+}
+document.getElementById("themeBtn").addEventListener("click", ()=>{
+  applyTheme(document.body.dataset.theme==="dark" ? "light" : "dark");
+});
+
+/* ================= 标签页 ================= */
+function initTabs(){
+  const tabs = document.querySelectorAll("#tabs button");
+  tabs.forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      tabs.forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("section.panel").forEach(s=>s.classList.remove("active"));
+      document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+    });
+  });
+}
+
+/* ================= 初始化 ================= */
+function renderAll(){
+  renderOverview();
+  renderWeights();
+  bindWeightInputs();
+  renderChapterCards();
+  renderTop10();
+  renderQuizScope();
+  refreshProgress();
+}
+document.querySelectorAll("#panel-points .filterbar .btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("#panel-points .filterbar .btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    pointFilter = btn.dataset.filter;
+    renderChapterCards();
+  });
+});
+initTheme();
+initTabs();
+renderAll();
+</script>
+</body>
+</html>
